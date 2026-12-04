@@ -9,14 +9,10 @@
   \centering
   \begin{tikzpicture}[font=\small,line cap=round,line join=round,>=stealth]
     % ---------- fiche de l'article ----------
-    \node[anchor=north west,text width=5.0cm,align=flush left] at (0,4.75)
-      {{\footnotesize\bfseries\color{main!70!black} Article étudié}\\[0.3em]
-       {\small\bfseries Coordinating GPU Data Centers and Power Grid Regulation Service for Exogenous Carbon Benefits\par}\vspace{0.4em}
-       {\footnotesize Jahanshahi \textit{et al.}, UC Riverside\\ICS '26 (Supercomputing)}};
-    % ---------- question ----------
-    \node[anchor=north west,text width=5.0cm,align=flush left] at (0,1.15)
-      {{\footnotesize\bfseries\color{accent} La question}\\[0.3em]
-       {\small Un data center GPU peut-il \hl{remplacer les centrales fossiles} qui stabilisent le réseau ?}};
+    \node[anchor=west,text width=5.0cm,align=flush left] at (0,2.4)
+      {{\footnotesize\bfseries\color{main!70!black} Article étudié}\\[0.5em]
+       {\large\bfseries GPU Data Centers and Power Grid Regulation\par}\vspace{0.5em}
+       {\footnotesize ICS '26 (Supercomputing)}};
     % ---------- séparateur ----------
     \draw[gray!50,line width=0.6pt] (5.6,0.0) -- (5.6,4.75);
     % ---------- contributions ----------
@@ -824,17 +820,15 @@
 \begin{frame}
   \centering
   \renewcommand{\arraystretch}{1.45}
-  {\footnotesize
-  \begin{tabular}{l c c c c l}
-    & \textbf{2\,s} & \textbf{GPU} & \textbf{LC} & \textbf{Réserves} & \textbf{Limite principale}\\
+  {\small
+  \begin{tabular}{l c c c c}
+    & \textbf{2\,s} & \textbf{GPU} & \textbf{LC} & \textbf{Réserves}\\
     \hline
-    DC \textit{carbon-aware} & \non & \non & \non & \non & ne voient que $CI_{gen}$\\
-    \textit{Demand-response} classique & \non & \non & \non & \non & échelle de l'heure\\
-    Régulation par DVFS, stockage & \non & \non & \non & \non & pas de 15\,min, tâches batch\\
-    Régulation par UPS & \oui & \non & \oui & \non & coûteux, usure des batteries\\
-    PowerMorph {\scriptsize(mêmes auteurs, 2022)} & \oui & \non & \oui & \non & CPU seul, gain \emph{économique} seul\\
+    Approches classiques & \non & \non & \non & \non\\
+    Régulation par UPS & \oui & \non & \oui & \non\\
+    PowerMorph {\scriptsize(mêmes auteurs, 2022)} & \oui & \non & \oui & \non\\
     \hline
-    \hl{EcoCenter} & \oui & \oui & \oui & \oui & \\
+    \hl{EcoCenter} & \oui & \oui & \oui & \oui\\
   \end{tabular}}\par
   \vspace{0.5em}
   {\scriptsize\color{gray!60!black} 2\,s : suit le signal \quad LC : tâches critiques préservées \quad Réserves : leurs émissions comptées\par}
@@ -847,17 +841,16 @@
     \column{0.52\textwidth}
       {\small\bfseries\color{main!70!black} Ce que montre l'article\par}\vspace{0.5em}
       \begin{itemize}\setlength\itemsep{0.6em}
-        \item {\normalsize Les réserves de régulation ont un \hl{coût carbone caché}}
-        \item {\normalsize Un DC GPU peut \hl{rendre ce service} sans toucher aux tâches critiques}
-        \item {\normalsize Gain réseau $>$ surcoût du DC \hl{dans tous les scénarios}}
+        \item {\normalsize Réserves : un \hl{coût carbone caché}}
+        \item {\normalsize Régulation \hl{sans toucher} aux tâches critiques}
+        \item {\normalsize Gain réseau $>$ surcoût du DC}
       \end{itemize}
     \column{0.44\textwidth}
       {\small\bfseries\color{accent} Perspectives \normalfont\footnotesize(nos pistes)\par}\vspace{0.5em}
       \begin{itemize}\setlength\itemsep{0.6em}
-        \item {\normalsize GPU récents (H100, B200), NVIDIA}
-        \item {\normalsize Déploiement sur un \hl{vrai} data center}
-        \item {\normalsize Autres réseaux et mix électriques}
-        \item {\normalsize Combiner avec UPS et \textit{carbon-aware}}
+        \item {\normalsize GPU récents}
+        \item {\normalsize Un \hl{vrai} data center}
+        \item {\normalsize Autres mix électriques}
       \end{itemize}
   \end{columns}
 \end{frame}
@@ -868,17 +861,15 @@
     \column{0.40\textwidth}
       {\small\bfseries\color{main!70!black} Points forts\par}\vspace{0.5em}
       \begin{itemize}\setlength\itemsep{0.6em}
-        \item {\normalsize Un \hl{levier nouveau} : être flexible plutôt que consommer moins}
-        \item {\normalsize Mesures sur \hl{matériel réel} + modèle de réseau réaliste}
-        \item {\normalsize Hypothèses plutôt prudentes}
+        \item {\normalsize Un \hl{levier nouveau} : la flexibilité}
+        \item {\normalsize \hl{Matériel réel} + modèle réseau}
       \end{itemize}
     \column{0.56\textwidth}
       {\small\bfseries\color{accent} Limites\par}\vspace{0.5em}
       \begin{itemize}\setlength\itemsep{0.6em}
-        \item {\normalsize \hl{1 serveur} (GPU de 2018) extrapolé à 100\,MW}
-        \item {\normalsize Rentable seulement si l'heure GPU est \hl{bon marché} ($\lesssim 1$\,\$/h)}
-        \item {\normalsize Gain lié au mix : Californie 2022 ; en \hl{France}, réserves peu carbonées}
-        \item {\normalsize On \hl{consomme plus} (tâches BE) pour économiser ailleurs}
+        \item {\normalsize \hl{1 serveur} (2018) extrapolé à 100\,MW}
+        \item {\normalsize Rentable si GPU \hl{bon marché} ($\lesssim 1$\,\$/h)}
+        \item {\normalsize Résultats liés au mix californien}
       \end{itemize}
   \end{columns}
 \end{frame}
