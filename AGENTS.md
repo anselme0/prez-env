@@ -2,6 +2,7 @@
 
 - Chaque partie ajoutée ou modifiée dans la présentation doit être travaillée dans une **nouvelle branche** (ex. `partie-ecocenter`, `partie-travaux-lies`), jamais directement sur `main`.
 - Ne fusionner dans `main` qu'après validation de l'utilisateur.
+- Au niveau du code, ne modifier que `src/content.tex` (ne pas toucher à `presentation.tex` ni `common.tex`).
 - Une branche = une partie (ou une slide) : ne pas mélanger plusieurs parties.
 
 ## Projet
