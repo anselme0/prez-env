@@ -1,9 +1,9 @@
 # Consignes pour les IA
 
-- Chaque partie ajoutée ou modifiée dans la présentation doit être travaillée dans une **nouvelle branche** (ex. `partie-ecocenter`, `partie-travaux-lies`), jamais directement sur `main`.
+- Chaque personne travaille sur sa partie dans **sa propre branche** (ex. `louka`, `thibaud`, `anselme`, `thomas`), jamais directement sur `main`.
 - Ne fusionner dans `main` qu'après validation de l'utilisateur.
 - Au niveau du code, ne modifier que `src/content.tex` (ne pas toucher à `presentation.tex` ni `common.tex`).
-- Une branche = une partie (ou une slide) : ne pas mélanger plusieurs parties.
+- Une branche = une personne : ne travailler que sur la partie de cette personne, sans toucher aux slides des autres.
 
 ## Projet
 
