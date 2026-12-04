@@ -1,0 +1,575 @@
+﻿\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% =====================================================================
+\section{Introduction}
+\subsection{Sous-partie}
+\begin{frame}
+  \vfill\centering {\Large\color{gray} à compléter}\vfill
+\end{frame}
+
+% =====================================================================
+\section{Infos générales}
+
+\subsection{Limites actuelles}
+
+\begin{frame}
+  \begin{columns}[c]
+    \column{0.48\textwidth}
+      \begin{tikzpicture}[>=stealth]
+        \node[draw=main,fill=soft,rounded corners,align=center,inner sep=5pt,
+              text width=5.8cm] (dc)
+          {{\small \textbf{Data centers}}\\[0.1em]{\Huge\hl{3--4\,\%}}\\[-0.1em]{\small de l'électricité mondiale d'ici 2030}};
+        \node[draw=gray,rounded corners,align=left,font=\small,inner sep=5pt,
+              text width=5.8cm,below=0.25cm of dc] (ca)
+          {\textit{Carbon-aware} existant :\\
+           $\bullet$ régions vertes\\
+           $\bullet$ décalage vers les pics renouvelables\\
+           $\bullet$ optimisation de la consommation};
+        \draw[->,thick,main] (dc) -- (ca);
+        \node[below=0.15cm of ca,font=\small,align=center,text width=5.8cm] (ins)
+          {$\Rightarrow$ Intégration avec le réseau \hl{insuffisante}};
+      \end{tikzpicture}
+    \column{0.5\textwidth}
+      \begin{tikzpicture}[scale=0.8,font=\footnotesize,line cap=round,line join=round]
+        % --- pied et fléau (pivot en (0,0)) ---
+        \draw[line width=2pt,main!70!black] (0,0) -- (0,-2.35);
+        \fill[main!70!black,rounded corners=2pt] (-0.9,-2.35) rectangle (0.9,-2.6);
+        \draw[line width=2.5pt,main!70!black] (-2.67,0.376) -- (2.67,-0.376);
+        \fill[accent] (0,0) circle (0.12);
+        % --- plateau gauche (haut) : production ---
+        \draw[gray,thick] (-2.67,0.376) -- (-3.55,-0.92) (-2.67,0.376) -- (-1.79,-0.92);
+        \draw[line width=2pt,gray!70!black] (-3.7,-0.92) -- (-1.64,-0.92);
+        % soleil
+        \fill[accent] (-3.2,-0.45) circle (0.17);
+        \foreach \a in {0,45,...,315}
+          \draw[accent,thick] (-3.2,-0.45)++(\a:0.25) -- ++(\a:0.12);
+        % éolienne
+        \draw[main!70!black,thick] (-2.15,-0.92) -- (-2.15,-0.3);
+        \foreach \a in {90,210,330}
+          \draw[main!70!black,line width=1.6pt] (-2.15,-0.3) -- ++(\a:0.32);
+        \fill[main!70!black] (-2.15,-0.3) circle (0.05);
+        \node[font=\small\bfseries,text=main!70!black] at (-2.67,-1.3) {Production};
+        \node[font=\scriptsize,text=accent] at (-2.67,-1.6) {intermittente};
+        % --- plateau droit (bas) : consommation ---
+        \draw[gray,thick] (2.67,-0.376) -- (1.79,-1.68) (2.67,-0.376) -- (3.55,-1.68);
+        \draw[line width=2pt,gray!70!black] (1.64,-1.68) -- (3.7,-1.68);
+        % data center (baie de serveurs)
+        \fill[main!75!black,rounded corners=1.5pt] (2.0,-1.68) rectangle (2.5,-0.9);
+        \foreach \y in {-1.5,-1.3,-1.1}
+          \draw[white,line width=1.2pt] (2.07,\y) -- (2.43,\y);
+        \fill[accent] (2.38,-0.98) circle (0.025);
+        % maisons
+        \fill[gray!60] (2.8,-1.68) rectangle (3.2,-1.3);
+        \fill[gray!60] (2.8,-1.3) -- (3.0,-1.08) -- (3.2,-1.3) -- cycle;
+        \fill[gray!45] (3.25,-1.68) rectangle (3.55,-1.4);
+        \fill[gray!45] (3.25,-1.4) -- (3.4,-1.22) -- (3.55,-1.4) -- cycle;
+        \node[font=\small\bfseries,text=main!70!black] at (2.67,-2.0) {Consommation};
+        \node[font=\scriptsize,text=accent] at (2.67,-2.3) {en hausse};
+      \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+
+\subsection{Le \textit{Demand-Response}}
+
+\begin{frame}
+  \centering
+  \begin{tikzpicture}[scale=0.95,font=\small,line cap=round,>=stealth]
+    \tikzset{
+      card/.style={draw=main,fill=soft,rounded corners=6pt,line width=0.8pt},
+      ttl/.style={font=\bfseries\normalsize,text=main!70!black},
+      bar/.style={fill=main!70},
+      ghost/.style={draw=gray,dashed,fill=none},
+      move/.style={->,accent,line width=1.6pt},
+      tag/.style={fill=main,text=white,rounded corners=0.26cm,minimum height=0.52cm,inner xsep=10pt,inner ysep=0pt,font=\small\bfseries},
+      sub/.style={font=\footnotesize,text=gray!60!black}}
+    % ============ Load Shifting ============
+    \begin{scope}[xshift=0cm]
+      \draw[card] (0,0) rectangle (4.1,4.1);
+      \node[ttl] at (2.05,3.8) {Load Shifting};
+      \node[sub] at (2.05,3.45) {Report de charge};
+      \draw[gray] (0.3,0.95) -- (3.8,0.95);
+      \foreach \k/\h in {0/0.8,1/0.9,2/1.0,3/0.5,4/0.6}
+        \fill[bar] (0.45+0.65*\k,0.95) rectangle ++(0.45,\h);
+      \draw[ghost] (0.45+0.65*1,1.85) rectangle ++(0.45,0.9);
+      \fill[accent] (0.45+0.65*3,1.45) rectangle ++(0.45,0.9);
+      \draw[move] (1.1,2.95) to[bend left=35] (2.75,2.55);
+      \node[tag] at (2.05,0.45) {heures\raisebox{0.4ex}{\tiny\,+}};
+    \end{scope}
+    % ============ Load Shedding ============
+    \begin{scope}[xshift=4.55cm]
+      \draw[card] (0,0) rectangle (4.1,4.1);
+      \node[ttl] at (2.05,3.8) {Load Shedding};
+      \node[sub] at (2.05,3.45) {Délestage};
+      \draw[gray] (0.3,0.95) -- (3.8,0.95);
+      \foreach \k/\h in {0/0.8,1/1.2,2/1.0,3/0.5,4/0.6}
+        \fill[bar] (0.45+0.65*\k,0.95) rectangle ++(0.45,\h);
+      \draw[ghost] (0.45+0.65*1,2.15) rectangle ++(0.45,0.8);
+      \draw[red!70!black,dashed,thick] (0.3,2.15) -- (3.8,2.15);
+      \draw[move] (1.7,3.0) -- (1.7,2.25);
+      \node[tag] at (2.05,0.45) {heures\raisebox{0.4ex}{\tiny\,+}};
+    \end{scope}
+    % ============ Load Shimmying ============
+    \begin{scope}[xshift=9.1cm]
+      \draw[card,draw=accent,fill=accent!10] (0,0) rectangle (4.1,4.1);
+      \node[ttl,text=accent] at (2.05,3.8) {Load Shimmying};
+      \node[sub] at (2.05,3.45) {Modulation fine};
+      \draw[gray,dashed] (0.3,2.1) -- (3.8,2.1);
+      \draw[accent,line width=1.8pt,smooth,samples=80,domain=0.4:3.7]
+        plot (\x,{2.1+0.55*sin(deg(\x*8))});
+      \node[tag,fill=accent] at (2.05,0.45) {secondes};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}
+
+\subsection{La régulation de fréquence}
+
+\begin{frame}
+  \centering
+  \includegraphics[height=6.2cm]{schema_ecocenter.png}
+\end{frame}
+
+% =====================================================================
+\section{Quantifier l'impact carbone côté réseau}
+
+\subsection{Le modèle d'émissions actuel}
+
+\begin{frame}{\makebox[\textwidth][c]{Carbone d'un data center}}
+  \centering
+  \begin{tikzpicture}[>=stealth,
+      f/.style={font=\huge\bfseries,text=main,inner sep=2pt,execute at begin node=\boldmath},
+      lab/.style={font=\normalsize,text=txt,align=center,inner sep=2pt},
+      ar/.style={->,line width=1.3pt,accent}]
+    % ---------- formule 1 ----------
+    \node[f] (a) at (0,0) {$C_{DC}$};
+    \node[f,right=4pt of a] (e) {$=$};
+    \node[f,right=4pt of e] (b) {$C_{op}$};
+    \node[f,right=4pt of b] (p) {$+$};
+    \node[f,right=4pt of p] (c) {$C_{em}$};
+    \draw[ar] (b.south) -- ++(-0.5,-0.6) node[lab,below] {carbone\\opérationnel};
+    \draw[ar] (c.south) -- ++(0.5,-0.6) node[lab,below] {carbone incorporé\\(\textit{embodied})};
+    % ---------- formule 2 ----------
+    \node[f] (a2) at (0,-3.2) {$C_{op}$};
+    \node[f,right=4pt of a2] (e2) {$=$};
+    \node[f,right=4pt of e2] (b2) {$E_{DC}$};
+    \node[f,right=4pt of b2] (p2) {$\times$};
+    \node[f,right=4pt of p2] (c2) {$CI_{gen}$};
+    \draw[ar] (b2.south) -- ++(-0.5,-0.6) node[lab,below] {énergie\\consommée};
+    \draw[ar] (c2.south) -- ++(0.5,-0.6) node[lab,below] {intensité carbone\\du réseau};
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{\makebox[\textwidth][c]{Le problème}}
+  \centering
+  \begin{tikzpicture}[>=stealth,
+      f/.style={font=\huge\bfseries,text=main,inner sep=2pt,execute at begin node=\boldmath},
+      lab/.style={font=\normalsize,text=txt,align=center,inner sep=2pt},
+      ar/.style={->,line width=1.3pt,accent}]
+    % ---------- centrale à charbon + message ----------
+    \begin{scope}[xshift=-5.2cm,yshift=0.1cm]
+      \fill[gray!60!black] (0,0) rectangle (1.3,0.5);
+      \fill[gray!60!black] (0.15,0.5) rectangle (0.38,1.15);
+      \fill[gray!60!black] (0.62,0.5) rectangle (0.85,1.15);
+      \fill[gray!60!black] (1.0,0.5) rectangle (1.15,0.8);
+      \fill[gray!40] (0.3,1.32) circle (0.11);
+      \fill[gray!40] (0.5,1.52) circle (0.16);
+      \fill[gray!40] (0.8,1.75) circle (0.22);
+    \end{scope}
+    \node[font=\Large,text=txt,align=left,text width=9.2cm,anchor=west] at (-3.2,0.8)
+      {$\boldsymbol{CI_{gen}}$ ne prend \hl{pas en compte} le carbone des réserves de régulation};
+    % ---------- formule complète ----------
+    \node[f] (a) at (-3.2,-1.7) {$C_{DC}$};
+    \node[f,right=4pt of a] (e) {$=$};
+    \node[f,right=4pt of e] (b) {$E_{DC}$};
+    \node[f,right=4pt of b] (x) {$\times$};
+    \node[f,right=4pt of x] (c) {$CI_{gen}$};
+    \node[f,right=4pt of c] (p) {$+$};
+    \node[f,right=4pt of p] (d) {$C_{em}$};
+    \path (b.south) -- (c.south) coordinate[midway] (m);
+    \node[lab,font=\Large\bfseries,text=accent] (lv) at ([yshift=-1.2cm]m) {Leviers};
+    \draw[ar] (lv.north west) -- (b.south);
+    \draw[ar] (lv.north east) -- (c.south);
+  \end{tikzpicture}
+\end{frame}
+
+\subsection{Les émissions « cachées » des réserves}
+
+\begin{frame}
+  \def\plant{(0,0) -- (0,1.0) -- (0.12,1.0) -- (0.12,2.0) -- (0.28,2.0) -- (0.28,1.0)
+             -- (0.52,1.0) -- (0.52,1.7) -- (0.68,1.7) -- (0.68,1.0) -- (0.8,1.0) -- (0.8,0) -- cycle}
+  \def\plantdetails{%
+    \fill[\dcol] (0.1,0.55) rectangle (0.24,0.72);
+    \fill[\dcol] (0.33,0.55) rectangle (0.47,0.72);
+    \fill[\dcol] (0.56,0.55) rectangle (0.7,0.72);
+    \fill[\dcol] (0.33,0) rectangle (0.47,0.3);
+    \fill[txt] (0.12,1.86) rectangle (0.28,2.0);
+    \fill[txt] (0.52,1.56) rectangle (0.68,1.7);}
+  \def\smoke{%
+    \fill[gray!40] (0.2,2.17) circle (0.07);
+    \fill[gray!40] (0.3,2.36) circle (0.1);
+    \fill[gray!40] (0.6,1.87) circle (0.07);
+    \fill[gray!40] (0.7,2.04) circle (0.1);}
+  \begin{tikzpicture}[font=\normalsize,line cap=round,line join=round]
+    \tikzset{
+      ptitle/.style={anchor=west,font=\large\bfseries,text=main!70!black},
+      pdesc/.style={anchor=north west,font=\small,text=txt,text width=5.2cm}}
+    % ---------- problème 1 : non comptabilisées (oeil barré) ----------
+    \begin{scope}[shift={(0.35,0)},scale=0.8]
+      \draw[txt,line width=1.4pt] (-0.45,0) .. controls (-0.2,0.35) and (0.2,0.35) .. (0.45,0)
+                                         .. controls (0.2,-0.35) and (-0.2,-0.35) .. (-0.45,0);
+      \fill[txt] (0,0) circle (0.11);
+      \draw[accent,line width=2pt] (-0.42,-0.38) -- (0.42,0.38);
+    \end{scope}
+    \node[ptitle] at (1.0,0.2) {Non comptabilisées};
+    \node[pdesc] at (1.0,-0.05) {Une réserve n'émet que lorsqu'elle est activée};
+    % ---------- problème 2 : rendement dégradé (jauge basse) ----------
+    \begin{scope}[shift={(0.35,-1.9)},scale=0.8]
+      \draw[txt,line width=1.4pt] (-0.45,-0.22) arc (180:0:0.45);
+      \draw[txt,line width=1.4pt] (-0.45,-0.22) -- (0.45,-0.22);
+      \draw[accent,line width=2pt] (0,-0.22) -- ++(145:0.38);
+      \fill[txt] (0,-0.22) circle (0.06);
+    \end{scope}
+    \node[ptitle] at (1.0,-1.7) {Rendement dégradé};
+    \node[pdesc] at (1.0,-1.95) {Centrales sous leur pleine puissance, donc moins efficaces};
+    % ---------- problème 3 : plus de centrales ----------
+    \begin{scope}[shift={(0.35,-3.8)},scale=0.8]
+      \foreach \x in {-0.42,-0.14,0.14} {
+        \fill[gray!60!black] (\x,-0.3) rectangle ++(0.26,0.22);
+        \fill[gray!60!black] (\x+0.04,-0.08) rectangle ++(0.06,0.3);
+        \fill[gray!60!black] (\x+0.16,-0.08) rectangle ++(0.06,0.22);
+      }
+      \fill[gray!40] (-0.34,0.38) circle (0.07);
+      \fill[gray!40] (-0.06,0.38) circle (0.07);
+      \fill[gray!40] (0.22,0.38) circle (0.07);
+    \end{scope}
+    \node[ptitle] at (1.0,-3.6) {Plus de centrales};
+    \node[pdesc] at (1.0,-3.85) {La réserve fossile garde plus de centrales allumées};
+
+    % ---------- illustration (droite) ----------
+    \begin{scope}[xshift=6.8cm,yshift=-2.9cm,scale=0.72]
+      \foreach \i in {0,1,2,3} {
+        \begin{scope}[xshift=\i*1cm]
+          \fill[white] \plant;
+          \begin{scope}
+            \clip (-0.1,-0.1) rectangle (0.9,0.75);
+            \fill[accent!75] \plant;
+          \end{scope}
+          \def\dcol{white}\plantdetails
+          \draw[txt,line width=1pt] \plant;
+          \smoke
+        \end{scope}
+      }
+      \node[font=\small\bfseries] at (1.9,-0.55) {Réserve fossile};
+      \node[font=\footnotesize] at (1.9,-1.05) {4 centrales à 75\,MW};
+      \foreach \i in {0,1,2} {
+        \begin{scope}[xshift=4.8cm+\i*1cm]
+          \fill[main!75] \plant;
+          \def\dcol{white}\plantdetails
+          \draw[txt,line width=1pt] \plant;
+          \smoke
+        \end{scope}
+      }
+      \begin{scope}[xshift=7.8cm]
+        \fill[gray!8] \plant;
+        \def\dcol{gray!35}\plantdetails
+        \draw[gray,dashed,line width=1pt] \plant;
+      \end{scope}
+      \node[font=\small\bfseries] at (6.7,-0.55) {Réserve par les DC};
+      \node[font=\footnotesize] at (6.7,-1.05) {3 centrales à 100\,MW};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}
+
+\subsection{Le carbone exogène}
+
+\begin{frame}
+  \centering
+  \begin{tikzpicture}[>=stealth,
+      f/.style={font=\huge\bfseries,text=main,inner sep=2pt,execute at begin node=\boldmath},
+      lab/.style={font=\normalsize,text=txt,align=center,inner sep=2pt},
+      ar/.style={->,line width=1.3pt,accent}]
+    \node[f] (a) at (0,0) {$C_{op}$};
+    \node[f,right=3pt of a] (e) {$=$};
+    \node[f,right=3pt of e] (b) {$E_{DC}$};
+    \node[f,right=3pt of b] (x) {$\times$};
+    \node[f,right=3pt of x] (c) {$CI_{gen}$};
+    \node[f,right=3pt of c] (m) {$-$};
+    \node[f,right=3pt of m] (r) {$R_{DC}$};
+    \node[f,right=3pt of r] (x2) {$\times$};
+    \node[f,right=3pt of x2] (d) {$MCE_{resv}$};
+    % accolade sur le terme exogène
+    \draw[decorate,decoration={brace,amplitude=9pt},line width=1.6pt,accent]
+      ([yshift=3pt]r.north west) -- ([yshift=3pt]d.north east)
+      node[midway,above=14pt,font=\Large\bfseries,text=accent,execute at begin node=\boldmath] {$C_{exogenous}$};
+    % description des termes en dessous
+    \draw[ar] (r.south) -- ++(-0.6,-0.6) node[lab,below] {régulation fournie\\par le data center};
+    \draw[ar] (d.south) -- ++(0.5,-0.6) node[lab,below] {émission marginale\\des réserves};
+  \end{tikzpicture}
+\end{frame}
+
+\subsection{Déterminer $\boldsymbol{MCE_{resv}}$}
+
+\begin{frame}
+  \centering
+  \begin{tikzpicture}[>=stealth,
+      txtl/.style={font=\large,text=txt,align=center},
+      op/.style={font=\Huge\bfseries,text=accent,inner sep=0pt,execute at begin node=\boldmath}]
+    % ---------- gauche : option simple ----------
+    \node[anchor=west,font=\Large,text=txt] at (-6.4,3.0) {Option simple :};
+    \node[anchor=west,font=\LARGE\bfseries,text=main,execute at begin node=\boldmath] at (-6.4,2.0)
+      {$MCE_{resv} = CI_{resv}$};
+    \node[anchor=west,font=\large,text=txt] at (-6.4,1.0) {$\Rightarrow$ sous-estime le bénéfice};
+    % ---------- droite : unit commitment ----------
+    \node[font=\Large\bfseries\itshape,text=main!70!black] at (3.4,3.9) {Unit commitment};
+    \node[txtl] at (3.4,2.85) {Simulation avec régulation fossile};
+    \node[op] at (3.4,2.2) {$-$};
+    \node[txtl] at (3.4,1.55) {Simulation avec régulation par les DC};
+    \node[op] at (3.4,0.9) {$=$};
+    \node[font=\LARGE\bfseries,text=main,execute at begin node=\boldmath] at (3.4,0.15) {$MCE_{resv}$};
+  \end{tikzpicture}
+\end{frame}
+
+% =====================================================================
+\section{EcoCenter}
+\subsection{Sous-partie}
+\begin{frame}
+  \vfill\centering {\Large\color{gray} à compléter}\vfill
+\end{frame}
+
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\section{Évaluation}
+\subsection{Méthodologie}
+
+% ---------- Méthodologie : solutions comparées + charges et signaux ----------
+\begin{frame}
+  \centering
+  {\large Réguler le réseau, \hl{sans perte de performance}, avec \hl{moins de CO$_2$}\par}
+  \vspace{0.35cm}
+  \begin{columns}[c]
+    \column{0.40\textwidth}
+      {\small\bfseries\color{main!70!black} Solutions comparées\par}\vspace{0.4em}
+      \begin{itemize}\setlength\itemsep{0.5em}
+        \item {\normalsize\textbf{PowerMorph-CPU}}\\{\footnotesize régulation par le CPU}
+        \item {\normalsize\textbf{PowerMorph-GPU}}\\{\footnotesize régulation par le GPU}
+        \item {\normalsize\hl{EcoCenter}}\\{\footnotesize solution proposée}
+      \end{itemize}
+    \column{0.58\textwidth}
+      \begin{tikzpicture}[font=\small,line cap=round,line join=round]
+        \tikzset{ttl/.style={font=\bfseries\small,text=main!70!black},
+                 nm/.style={anchor=east,font=\footnotesize\bfseries,text=txt}}
+        % ----- charges -----
+        \node[nm,align=right] at (2.2,3.7) {Charge du\\data center};
+        \node[anchor=east,font=\tiny,text=gray!60!black,align=right] at (2.2,3.15) {traces Facebook SWIM};
+        \draw[gray] (2.4,3.0) -- (6.9,3.0);
+        \fill[main!70]        (2.7,3.0) rectangle ++(0.6,0.35);
+        \fill[main!40!accent] (4.1,3.0) rectangle ++(0.6,0.8);
+        \fill[accent]         (5.5,3.0) rectangle ++(0.6,1.25);
+        \node[font=\scriptsize,anchor=north] at (3.0,3.0) {faible};
+        \node[font=\scriptsize,anchor=north] at (4.4,3.0) {moyenne};
+        \node[font=\scriptsize,anchor=north] at (5.8,3.0) {forte};
+        \def\x0{2.4}
+        \begin{scope}[yshift=1.2cm]
+          \node[nm] at (2.2,0.35) {Extrême};
+          \draw[gray!50,dashed] (\x0,0) -- (6.9,0) (\x0,0.7) -- (6.9,0.7);
+          \draw[accent,line width=1.6pt] (\x0,0) -- (3.3,0) -- (3.3,0.7) -- (4.6,0.7) -- (4.6,0) -- (5.8,0) -- (5.8,0.7) -- (6.9,0.7);
+        \end{scope}
+        \begin{scope}[yshift=0.1cm]
+          \node[nm] at (2.2,0.35) {Transition haute};
+          \draw[gray!50,dashed] (\x0,0) -- (6.9,0) (\x0,0.7) -- (6.9,0.7);
+          \draw[accent,line width=1.6pt] (\x0,0) -- (2.7,0) -- (2.7,0.7) -- (3.0,0.7) -- (3.0,0) -- (3.6,0) -- (3.6,0.7) -- (3.9,0.7) -- (3.9,0)
+            -- (4.4,0) -- (4.4,0.7) -- (5.0,0.7) -- (5.0,0) -- (5.3,0) -- (5.3,0.7) -- (5.6,0.7) -- (5.6,0) -- (6.3,0) -- (6.3,0.7) -- (6.9,0.7);
+        \end{scope}
+        \begin{scope}[yshift=-1.0cm]
+          \node[nm] at (2.2,0.35) {Bruité};
+          \draw[gray!50,dashed] (\x0,0) -- (6.9,0) (\x0,0.7) -- (6.9,0.7);
+          \draw[accent,line width=1.3pt] (\x0,0.35) -- (2.65,0.55) -- (2.9,0.15) -- (3.15,0.6) -- (3.4,0.1) -- (3.65,0.55) -- (3.9,0.2) -- (4.15,0.62)
+            -- (4.4,0.15) -- (4.65,0.55) -- (4.9,0.1) -- (5.15,0.6) -- (5.4,0.2) -- (5.65,0.62) -- (5.9,0.15) -- (6.15,0.5) -- (6.4,0.25) -- (6.9,0.4);
+        \end{scope}
+      \end{tikzpicture}
+  \end{columns}
+\end{frame}
+% ---------- Les trois métriques ----------
+\begin{frame}
+  \centering
+  \begin{tikzpicture}[font=\small,line cap=round,line join=round]
+    \tikzset{nm/.style={font=\bfseries\normalsize,text=main!70!black,align=center,text width=4.4cm},
+             ds/.style={font=\small,text=txt,align=center,text width=3.6cm},
+             ic/.style={main!70!black,line width=2pt}}
+    % ---------- 1 : capacité de régulation (jauge) ----------
+    \begin{scope}[shift={(0,2.4)},scale=1.3]
+      \draw[ic] (-0.7,-0.35) arc (180:0:0.7);
+      \draw[ic] (-0.7,-0.35) -- (0.7,-0.35);
+      \draw[accent,line width=2.4pt] (0,-0.35) -- ++(55:0.55);
+      \fill[main!70!black] (0,-0.35) circle (0.07);
+    \end{scope}
+    \node[nm] at (0,0.7) {Capacité de régulation};
+    \node[ds,anchor=north] at (0,0.2) {puissance modulable par serveur};
+    % ---------- 2 : carbone opérationnel (éclair) ----------
+    \begin{scope}[shift={(4.6,2.4)},scale=1.3]
+      \fill[accent] (0.12,0.72) -- (-0.4,-0.08) -- (-0.03,-0.08) -- (-0.15,-0.72) -- (0.4,0.12) -- (0.03,0.12) -- cycle;
+    \end{scope}
+    \node[nm] at (4.6,0.7) {Carbone opérationnel};
+    \node[ds,anchor=north] at (4.6,0.2) {énergie $\times$ intensité carbone};
+    % ---------- 3 : carbone exogène (nuage + flèche vers le bas) ----------
+    \begin{scope}[shift={(9.2,2.4)},scale=1.3]
+      \fill[main!70!black] (-0.3,0.22) circle (0.25);\fill[main!70!black] (0.02,0.38) circle (0.3);\fill[main!70!black] (0.36,0.2) circle (0.22);\fill[main!70!black] (-0.3,-0.03) rectangle (0.36,0.2);
+      \draw[accent,line width=2.4pt,->,>=stealth] (0,-0.12) -- (0,-0.72);
+    \end{scope}
+    \node[nm] at (9.2,0.7) {Carbone exogène};
+    \node[ds,anchor=north] at (9.2,0.2) {émissions évitées sur le réseau};
+  \end{tikzpicture}
+\end{frame}
+\subsection{Résultats}
+
+% ---------- Précision de suivi ----------
+\begin{frame}
+  \centering
+  \begin{tikzpicture}[font=\small,line cap=round,line join=round]
+    \tikzset{num/.style={font=\Huge\bfseries,text=accent,align=center},
+             nm/.style={font=\normalsize,text=txt,align=center},
+             ic/.style={main!70!black,line width=2pt}}
+    % ---------- barre de précision 0 -- 100 % ----------
+    \fill[gray!20,rounded corners=4pt] (0,2.2) rectangle (6,2.7);
+    \fill[main!70,rounded corners=4pt] (0,2.2) rectangle (5.4,2.7);
+    % zone interdite : bordure de 0 à 80 %
+    \draw[accent,line width=2.4pt,rounded corners=4pt] (0,2.2) rectangle (4.8,2.7);
+    % minimale (au-dessus)
+    \node[num] at (2.4,3.8) {80\,\%};
+    \node[nm] at (2.4,3.2) {précision minimale};
+    % moyenne (en dessous)
+    \draw[accent,line width=2.4pt] (5.4,1.95) -- (5.4,2.8);
+    \node[num] at (5.4,1.2) {$\approx$90\,\%};
+    \node[nm] at (5.4,0.55) {précision moyenne};
+    % ---------- granularité : horloge ----------
+    \begin{scope}[shift={(10.6,3.2)},scale=1.1]
+      \draw[ic] (0,0) circle (0.6);
+      \draw[accent,line width=2.4pt] (0,0) -- (0,0.4) (0,0) -- (0.28,-0.15);
+      \fill[main!70!black] (0,0) circle (0.06);
+    \end{scope}
+    \node[num] at (10.6,1.7) {2\,s};
+    \node[nm] at (10.6,1.0) {granularité fiable};
+    % ---------- remarque ----------
+    \node[font=\normalsize,text=txt,align=center] at (5.8,-0.5)
+      {Signal \hl{bruité} : le moins bien suivi, surtout à forte charge};
+  \end{tikzpicture}
+\end{frame}
+% ---------- Impact sur les tâches (figure 9 du papier) ----------
+\begin{frame}
+  \centering
+  \includegraphics[width=0.84\textwidth]{fig9.png}\par
+  \vspace{0.3em}
+  {\small Tâches critiques \hl{inchangées}, tâches secondaires \hl{ralenties} (débit 0,4 à 0,7)\par}
+\end{frame}
+% ---------- Capacité de régulation ----------
+\begin{frame}
+  \centering
+  \begin{tikzpicture}[font=\small,>=stealth]
+    \def\k{0.062}
+    \tikzset{b1/.style={fill=gray!55},b2/.style={fill=main!65},b3/.style={fill=accent}}
+    \node[font=\small\bfseries,text=main!70!black,anchor=south west] at (0,4.2) {Capacité de régulation perdue};
+    \node[font=\footnotesize,text=gray!60!black,anchor=south west] at (0,3.85) {quand l'utilisation augmente (moins = mieux)};
+    \draw[gray] (0,0) -- (7.6,0);
+    % 10 -> 50 %
+    \fill[b1] (0.5,0) rectangle (1.4,23*\k);   \node[above,font=\small] at (0.95,23*\k) {23\,\%};
+    \fill[b2] (1.5,0) rectangle (2.4,16*\k);   \node[above,font=\small] at (1.95,16*\k) {16\,\%};
+    \fill[b3] (2.5,0) rectangle (3.4,13*\k);   \node[above,font=\small\bfseries,text=accent] at (2.95,13*\k) {13\,\%};
+    \node[font=\small] at (1.95,-0.4) {10\,\% $\to$ 50\,\%};
+    % 50 -> 80 %
+    \fill[b1] (4.2,0) rectangle (5.1,56*\k);   \node[above,font=\small] at (4.65,56*\k) {56\,\%};
+    \fill[b2] (5.2,0) rectangle (6.1,35*\k);   \node[above,font=\small] at (5.65,35*\k) {35\,\%};
+    \fill[b3] (6.2,0) rectangle (7.1,26*\k);   \node[above,font=\small\bfseries,text=accent] at (6.65,26*\k) {26\,\%};
+    \node[font=\small] at (5.65,-0.4) {50\,\% $\to$ 80\,\%};
+    % légende
+    \fill[b1] (0.6,-1.05) rectangle ++(0.25,0.2);  \node[anchor=west,font=\footnotesize] at (0.9,-0.95) {PowerMorph-CPU};
+    \fill[b2] (3.9,-1.05) rectangle ++(0.25,0.2);  \node[anchor=west,font=\footnotesize] at (4.2,-0.95) {PowerMorph-GPU};
+    \fill[b3] (2.45,-1.45) rectangle ++(0.25,0.2);  \node[anchor=west,font=\footnotesize\bfseries] at (2.75,-1.35) {EcoCenter};
+    % messages
+    \draw[gray!50,line width=0.6pt] (8.0,-1.7) -- (8.0,4.4);
+    \node[anchor=north west,text width=4.7cm,align=left] at (8.3,4.3)
+      {{\huge\hl{+30 à 50\,\%}}\\[0.1em]{\normalsize de régulation en plus\\vs PowerMorph-GPU}\\[1.2em]
+       {\huge\hl{$\times$4}}\\[0.1em]{\normalsize vs PowerMorph-CPU\\{\footnotesize (jusqu'à $\times$7 à forte utilisation)}}\\[1.0em]
+       {\normalsize pilote \hl{plusieurs GPU} simultanément}};
+  \end{tikzpicture}
+\end{frame}
+
+% ---------- Carbone exogène (d'après la figure 10 du papier) ----------
+\begin{frame}
+  \centering
+  \begin{tikzpicture}[font=\small,>=stealth]
+    \def\k{0.0058}
+    \tikzset{bd/.style={fill=gray!55},bg/.style={fill=main!70},be/.style={fill=accent}}
+    \node[font=\small\bfseries,text=main!70!black,anchor=south west] at (0,4.45) {Émissions du data center vs gain exogène (kt CO$_2$eq/an)};
+    \draw[gray] (-0.15,0) -- (3.7,0) (4.55,0) -- (8.4,0) (9.25,0) -- (13.1,0);
+    \foreach \g/\lab in {0/10\,\%, 4.7/50\,\%, 9.4/80\,\%} {
+      \node[font=\small\bfseries] at (\g+1.8,-0.75) {utilisation \lab};
+    }
+    % x / émissions / gain / nom / style gain
+    \foreach \x/\d/\e/\nm in {
+      0.0/57.7/127.5/CPU,   1.25/52.3/255.3/UPS,   2.5/100.6/637.5/EcoCenter,
+      4.7/126.3/57.8/CPU,   5.95/114.6/255.3/UPS,  7.2/147.2/433.2/EcoCenter,
+      9.4/170.0/18.7/CPU,   10.65/161.2/255.3/UPS,  11.9/182.1/280.4/EcoCenter} {
+      \fill[bd] (\x,0) rectangle ++(0.5,\d*\k);        \node[above,font=\tiny,inner sep=1pt] at (\x+0.25,\d*\k) {\d};
+      \fill[bg] (\x+0.55,0) rectangle ++(0.5,\e*\k);   \node[above,font=\tiny\bfseries,inner sep=1pt] at (\x+0.8,\e*\k) {\e};
+      \node[font=\scriptsize] at (\x+0.55,-0.3) {\nm};
+    }
+    % mise en évidence d'EcoCenter
+    \foreach \x in {2.5,7.2,11.9} {
+      \fill[accent] (\x+0.55,0) rectangle ++(0.5,0.05);
+      \node[font=\scriptsize\bfseries,text=accent] at (\x+0.55,-0.3) {EcoCenter};
+    }
+    \fill[bd] (2.6,-1.35) rectangle ++(0.25,0.2); \node[anchor=west,font=\footnotesize] at (2.9,-1.25) {émissions du data center};
+    \fill[bg] (7.2,-1.35) rectangle ++(0.25,0.2); \node[anchor=west,font=\footnotesize] at (7.5,-1.25) {gain exogène (modèle réseau)};
+  \end{tikzpicture}\par
+  {\scriptsize\color{gray!60!black} 1 an, centrale de 100\,MW. Émissions = incorporé + opérationnel (fig.\,10 du papier).\par}
+\end{frame}
+% ---------- Coût total ----------
+\begin{frame}
+  \centering
+  \begin{tikzpicture}[font=\small,line cap=round,line join=round]
+    \tikzset{vt/.style={circle,minimum size=1.15cm,line width=1.6pt,fill=white},
+             nm/.style={font=\bfseries\normalsize,align=center},
+             ds/.style={font=\small,text=txt,align=center,text width=4.2cm}}
+    % ---------- triangle équilibré ----------
+    \coordinate (T) at (0,4.3);
+    \coordinate (L) at (-4.3,0.7);
+    \coordinate (R) at (4.3,0.7);
+    \coordinate (C) at (0,2.26);
+    \fill[soft] (T) -- (L) -- (R) -- cycle;
+    \draw[main!60,line width=1.4pt] (T) -- (L) -- (R) -- cycle;
+    \draw[main!60,dashed,line width=1pt] (C) -- (T) (C) -- (L) (C) -- (R);
+    % ---------- centre ----------
+    \node[circle,fill=main,text=white,font=\bfseries\small,align=center,inner sep=2pt,minimum size=2.1cm] at (C) {\hl{\color{white}Coût total}\\de possession};
+    % ---------- revenus (+) ----------
+    \node[vt,draw=main!70!black] (v1) at (T) {\textbf{\Large\texteuro}};
+    \node[nm,text=main!70!black,anchor=west] at ([xshift=0.8cm,yshift=0.15cm]T) {Revenus \;(+)};
+    \node[ds,anchor=north west] at ([xshift=0.8cm,yshift=-0.0cm]T) {service de régulation du réseau};
+    % ---------- opportunité perdue (--) ----------
+    \node[vt,draw=accent] (v2) at (L) {};
+    \begin{scope}[shift={(L)},scale=0.5]
+      \draw[gray!60,line width=1.4pt,dashed,rounded corners=3pt,fill=gray!8] (-0.5,-0.6) rectangle (0.5,0.6);
+      \fill[accent] (0.5,0.6) circle (0.27);
+      \fill[white] (0.4,0.74) -- (0.6,0.74) -- (0.5,0.6) -- cycle;
+      \fill[white] (0.5,0.6) -- (0.4,0.46) -- (0.6,0.46) -- cycle;
+    \end{scope}
+    \node[nm,text=accent] at ([yshift=-1.05cm]L) {Opportunité perdue \;($-$)};
+    \node[ds,anchor=north,text width=4.6cm] at ([yshift=-1.4cm]L) {performances réduites des tâches non principales};
+    % ---------- coûts (--) ----------
+    \node[vt,draw=accent] (v3) at (R) {};
+    \node[text=accent,font=\bfseries\Huge] at (R) {$\pm$};
+    \node[nm,text=accent] at ([yshift=-1.05cm]R) {Coûts \;($\pm$)};
+    \node[ds,anchor=north] at ([yshift=-1.4cm]R) {gain ou perte selon le prix de l'électricité et du GPU};
+  \end{tikzpicture}
+\end{frame}
+\section{Travaux liés}
+\subsection{Sous-partie}
+\begin{frame}
+  \vfill\centering {\Large\color{gray} à compléter}\vfill
+\end{frame}
+
+\section{Conclusion}
+\subsection{Sous-partie}
+\begin{frame}
+  \vfill\centering {\Large\color{gray} à compléter}\vfill
+\end{frame}

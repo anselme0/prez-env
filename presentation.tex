@@ -1,0 +1,108 @@
+% =====================================================================
+%  ENV 4101 -- Coordinating GPU Data Centers and Power Grid Regulation
+%  Service for Exogenous Carbon Benefits (ICS '26)
+%  Style « Vert moderne ». Compiler : pdflatex presentation.tex (2 passes)
+%  Contenu : content.tex   |   Titre, auteurs, date : common.tex
+% =====================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,decorations.pathreplacing}
+\usepackage{amsmath}
+
+\definecolor{main}{HTML}{1E8E6E}
+\definecolor{accent}{HTML}{E07B00}
+\definecolor{soft}{HTML}{E9F6F1}
+\definecolor{txt}{HTML}{1F2A27}
+\definecolor{onaccent}{HTML}{FFFFFF}
+
+\usetheme{default}
+\setbeamercolor{normal text}{fg=txt}
+\setbeamercolor{structure}{fg=main}
+\setbeamercolor{frametitle}{fg=main}
+\setbeamercolor{block title}{bg=main,fg=white}
+\setbeamercolor{block body}{bg=soft,fg=txt}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{block title}{series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamertemplate{itemize items}[circle]
+\setbeamercolor{itemize item}{fg=accent}
+\setbeamercolor{itemize subitem}{fg=main}
+\setbeamerfont{itemize/enumerate body}{size=\large}
+\setbeamerfont{itemize/enumerate subbody}{size=\normalsize}
+\setbeamersize{text margin left=1.4cm,text margin right=1.4cm}
+
+% Fond : deux cercles discrets en haut à droite (pas sur la page de titre)
+\setbeamertemplate{background}{%
+  \ifnum\value{framenumber}>1
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[main!7]  ([xshift=0.8cm,yshift=0.8cm]current page.north east) circle (2.9cm);
+      \fill[main!14] ([xshift=0.8cm,yshift=0.8cm]current page.north east) circle (1.7cm);
+    \end{tikzpicture}%
+  \fi
+}
+
+% En-tête : pastille « I. Partie » puis « 1. Sous-partie » en grand
+\setbeamertemplate{headline}{%
+  \ifnum\value{framenumber}>1
+    \vbox{%
+      \vskip 1.0em
+      \hbox{\hspace*{1.4cm}%
+        \tikz[baseline=(n.base)]\node[fill=main,text=white,rounded corners=3pt,
+          inner xsep=7pt,inner ysep=2.5pt,font=\scriptsize\bfseries] (n)
+          {\arabic{section}.\;\insertsection};}%
+      \vskip 0.45em
+      \hbox{\hspace*{1.4cm}%
+        {\color{main!80!black}\LARGE\bfseries\insertsubsection}}%
+      \vskip 0.3em
+    }%
+  \fi
+}
+
+% Titre de la slide (optionnel) : sous-titre vert
+\setbeamertemplate{frametitle}{%
+  \vspace{0.2em}%
+  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}%
+  \vspace{0.3em}%
+}
+
+% Pied de page : titre court à gauche, numéro (vert) à droite
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox to \paperwidth{%
+    \hspace{1.4cm}{\color{main!80!black}\footnotesize\insertshorttitle}\hfill
+    {\color{main}\small\bfseries\insertframenumber}\hspace{1.4cm}}%
+  \vspace{0.7em}%
+}
+
+% Page de titre : fond vert, grands cercles translucides
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[main] (current page.south west) rectangle (current page.north east);
+    \fill[white,opacity=0.07] ([xshift=-1cm,yshift=-0.5cm]current page.north east) circle (4.2cm);
+    \fill[white,opacity=0.07] ([xshift=-1cm,yshift=-0.5cm]current page.north east) circle (2.6cm);
+    \fill[white,opacity=0.07] ([xshift=1cm,yshift=1cm]current page.south west) circle (3cm);
+  \end{tikzpicture}
+  \vspace{1.4cm}
+  \begin{flushleft}
+    {\color{white}\Large\bfseries\inserttitle\par}
+    \vspace{0.8em}
+    {\color{accent!60!yellow}\rule{3cm}{3pt}}\par
+    \vspace{0.8em}
+    {\color{white!88!main}\large\bfseries\insertsubtitle\par}
+    \vspace{2.4em}
+    {\color{white}\normalsize\insertauthor\par}
+    \vspace{0.4em}
+    {\color{white!75!main}\small\insertdate}
+  \end{flushleft}
+}
+
+\input{common}
+\begin{document}
+\input{content}
+\end{document}
