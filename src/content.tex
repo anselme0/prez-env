@@ -4,9 +4,41 @@
 
 % =====================================================================
 \section{Introduction}
-\subsection{Sous-partie}
+\subsection{L'article en bref}
 \begin{frame}
-  \vfill\centering {\Large\color{gray} à compléter}\vfill
+  \centering
+  \begin{tikzpicture}[font=\small,line cap=round,line join=round,>=stealth]
+    % ---------- fiche de l'article ----------
+    \node[anchor=west,text width=5.0cm,align=flush left] at (0,2.4)
+      {{\footnotesize\bfseries\color{main!70!black} Article étudié}\\[0.5em]
+       {\large\bfseries GPU Data Centers and Power Grid Regulation\par}\vspace{0.5em}
+       {\footnotesize ICS '26 (Supercomputing)}};
+    % ---------- séparateur ----------
+    \draw[gray!50,line width=0.6pt] (5.6,0.0) -- (5.6,4.75);
+    % ---------- contributions ----------
+    \node[anchor=west,font=\small\bfseries,text=main!70!black] at (6.0,4.5) {Deux contributions};
+    % icône métrique : jauge
+    \begin{scope}[shift={(6.6,3.2)},draw=main,line width=1.6pt]
+      \draw (0.42,0) arc (0:180:0.42);
+      \draw (0,0) -- (55:0.32);
+      \fill[main] (0,0) circle (0.07);
+    \end{scope}
+    \node[anchor=west,text width=5.1cm,align=left] at (7.1,3.35)
+      {{\small\bfseries Métrique :} {\small\hl{carbone exogène}}\\[0.1em]
+       {\footnotesize émissions évitées \emph{côté réseau}}};
+    % icône framework : puce GPU
+    \begin{scope}[shift={(6.6,1.6)},draw=accent,line width=1.4pt]
+      \draw (-0.28,-0.28) rectangle (0.28,0.28);
+      \fill[accent] (-0.12,-0.12) rectangle (0.12,0.12);
+      \foreach \p in {-0.14,0,0.14}
+        \draw (\p,0.28) -- ++(0,0.14) (\p,-0.28) -- ++(0,-0.14) (0.28,\p) -- ++(0.14,0) (-0.28,\p) -- ++(-0.14,0);
+    \end{scope}
+    \node[anchor=west,text width=5.1cm,align=left] at (7.1,1.6)
+      {{\small\bfseries Framework :} {\small\hl{EcoCenter}}\\[0.1em]
+       {\footnotesize maximise la régulation fournie par les GPU}};
+    \node[anchor=west,font=\footnotesize,text=gray!60!black,text width=6.4cm,align=left] at (6.0,0.3)
+      {Serveur réel (8 GPU) + simulation du réseau californien};
+  \end{tikzpicture}
 \end{frame}
 
 % =====================================================================
@@ -782,13 +814,62 @@
   \end{tikzpicture}
 \end{frame}
 \section{Travaux liés}
-\subsection{Sous-partie}
+\subsection{Positionnement d'EcoCenter}
+\newcommand{\oui}{\tikz[baseline=-0.6ex]\draw[main,line width=1.8pt,line cap=round,line join=round] (-0.12,0) -- (-0.03,-0.1) -- (0.14,0.12);}
+\newcommand{\non}{\tikz[baseline=-0.6ex]\draw[accent,line width=1.6pt,line cap=round] (-0.09,-0.09) -- (0.09,0.09) (-0.09,0.09) -- (0.09,-0.09);}
 \begin{frame}
-  \vfill\centering {\Large\color{gray} à compléter}\vfill
+  \centering
+  \renewcommand{\arraystretch}{1.45}
+  {\small
+  \begin{tabular}{l c c c c}
+    & \textbf{2\,s} & \textbf{GPU} & \textbf{LC} & \textbf{Réserves}\\
+    \hline
+    Approches classiques & \non & \non & \non & \non\\
+    Régulation par UPS & \oui & \non & \oui & \non\\
+    PowerMorph {\scriptsize(mêmes auteurs, 2022)} & \oui & \non & \oui & \non\\
+    \hline
+    \hl{EcoCenter} & \oui & \oui & \oui & \oui\\
+  \end{tabular}}\par
+  \vspace{0.5em}
+  {\scriptsize\color{gray!60!black} 2\,s : suit le signal \quad LC : tâches critiques préservées \quad Réserves : leurs émissions comptées\par}
 \end{frame}
 
 \section{Conclusion}
-\subsection{Sous-partie}
+\subsection{Bilan et perspectives}
 \begin{frame}
-  \vfill\centering {\Large\color{gray} à compléter}\vfill
+  \begin{columns}[t]
+    \column{0.52\textwidth}
+      {\small\bfseries\color{main!70!black} Ce que montre l'article\par}\vspace{0.5em}
+      \begin{itemize}\setlength\itemsep{0.6em}
+        \item {\normalsize Réserves : un \hl{coût carbone caché}}
+        \item {\normalsize Régulation \hl{sans toucher} aux tâches critiques}
+        \item {\normalsize Gain réseau $>$ surcoût du DC}
+      \end{itemize}
+    \column{0.44\textwidth}
+      {\small\bfseries\color{accent} Perspectives \normalfont\footnotesize(nos pistes)\par}\vspace{0.5em}
+      \begin{itemize}\setlength\itemsep{0.6em}
+        \item {\normalsize GPU récents}
+        \item {\normalsize Un \hl{vrai} data center}
+        \item {\normalsize Autres mix électriques}
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+\subsection{Analyse critique}
+\begin{frame}
+  \begin{columns}[t]
+    \column{0.40\textwidth}
+      {\small\bfseries\color{main!70!black} Points forts\par}\vspace{0.5em}
+      \begin{itemize}\setlength\itemsep{0.6em}
+        \item {\normalsize Un \hl{levier nouveau} : la flexibilité}
+        \item {\normalsize \hl{Matériel réel} + modèle réseau}
+      \end{itemize}
+    \column{0.56\textwidth}
+      {\small\bfseries\color{accent} Limites\par}\vspace{0.5em}
+      \begin{itemize}\setlength\itemsep{0.6em}
+        \item {\normalsize \hl{1 serveur} (2018) extrapolé à 100\,MW}
+        \item {\normalsize Rentable si GPU \hl{bon marché} ($\lesssim 1$\,\$/h)}
+        \item {\normalsize Résultats liés au mix californien}
+      \end{itemize}
+  \end{columns}
 \end{frame}
