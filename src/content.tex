@@ -9,26 +9,34 @@
   \centering
   \begin{tikzpicture}[font=\small,line cap=round,line join=round,>=stealth]
     % ---------- fiche de l'article ----------
-    \draw[draw=main,fill=soft,rounded corners=5pt,line width=0.9pt] (0,2.75) rectangle (5.0,4.75);
-    \node[anchor=north west,text width=4.6cm,align=left] at (0.2,4.6)
+    \node[anchor=north west,text width=5.0cm,align=left] at (0,4.75)
       {{\footnotesize\bfseries\color{main!70!black} Article étudié}\\[0.3em]
-       {\small Jahanshahi \textit{et al.}, UC Riverside}\\[0.3em]
-       {\small\bfseries ICS '26} {\footnotesize (Supercomputing)}};
+       {\small\bfseries Coordinating GPU Data Centers and Power Grid Regulation Service for Exogenous Carbon Benefits\par}\vspace{0.4em}
+       {\footnotesize Jahanshahi \textit{et al.}, UC Riverside\\ICS '26 (Supercomputing)}};
     % ---------- question ----------
-    \node[anchor=north west,text width=5.0cm,align=left] at (0,2.3)
+    \node[anchor=north west,text width=5.0cm,align=left] at (0,1.15)
       {{\footnotesize\bfseries\color{accent} La question}\\[0.3em]
        {\small Un data center GPU peut-il \hl{remplacer les centrales fossiles} qui stabilisent le réseau ?}};
     % ---------- séparateur ----------
     \draw[gray!50,line width=0.6pt] (5.6,0.0) -- (5.6,4.75);
     % ---------- contributions ----------
     \node[anchor=west,font=\small\bfseries,text=main!70!black] at (6.0,4.5) {Deux contributions};
-    \draw[draw=main,fill=soft,rounded corners=5pt,line width=0.9pt] (6.0,2.6) rectangle (12.4,4.1);
-    \node[font=\Huge\bfseries,text=main] at (6.6,3.35) {1};
+    % icône métrique : jauge
+    \begin{scope}[shift={(6.6,3.2)},draw=main,line width=1.6pt]
+      \draw (0.42,0) arc (0:180:0.42);
+      \draw (0,0) -- (55:0.32);
+      \fill[main] (0,0) circle (0.07);
+    \end{scope}
     \node[anchor=west,text width=5.1cm,align=left] at (7.1,3.35)
       {{\small\bfseries Métrique :} {\small\hl{carbone exogène}}\\[0.1em]
        {\footnotesize émissions évitées \emph{côté réseau}}};
-    \draw[draw=accent,fill=accent!10,rounded corners=5pt,line width=0.9pt] (6.0,0.85) rectangle (12.4,2.35);
-    \node[font=\Huge\bfseries,text=accent] at (6.6,1.6) {2};
+    % icône framework : puce GPU
+    \begin{scope}[shift={(6.6,1.6)},draw=accent,line width=1.4pt]
+      \draw (-0.28,-0.28) rectangle (0.28,0.28);
+      \fill[accent] (-0.12,-0.12) rectangle (0.12,0.12);
+      \foreach \p in {-0.14,0,0.14}
+        \draw (\p,0.28) -- ++(0,0.14) (\p,-0.28) -- ++(0,-0.14) (0.28,\p) -- ++(0.14,0) (-0.28,\p) -- ++(-0.14,0);
+    \end{scope}
     \node[anchor=west,text width=5.1cm,align=left] at (7.1,1.6)
       {{\small\bfseries Framework :} {\small\hl{EcoCenter}}\\[0.1em]
        {\footnotesize maximise la régulation fournie par les GPU}};
