@@ -333,9 +333,228 @@
 
 % =====================================================================
 \section{EcoCenter}
-\subsection{Sous-partie}
+
+\subsection{Pourquoi les GPU ?}
+
 \begin{frame}
-  \vfill\centering {\Large\color{gray} à compléter}\vfill
+  \centering
+  \begin{tikzpicture}[font=\small,line cap=round,line join=round,>=stealth]
+    % ---------- gauche : croissance TDP GPU ----------
+    \node[font=\small\bfseries,text=main!70!black] at (2.7,4.35)
+      {GPU : \hl{5$\times$} plus gourmands que les CPU};
+    \node[font=\scriptsize,text=gray!60!black] at (2.7,3.98)
+      {Enveloppe thermique (TDP) par GPU};
+    \draw[gray] (0.2,1.05) -- (5.2,1.05);
+    \foreach \x/\h/\val/\nm in {
+      0.55/0.72/300\,W/P100,
+      1.70/0.96/400\,W/V100,
+      2.85/1.68/700\,W/H100,
+      4.00/2.40/1\,000\,W/B200} {
+      \fill[accent!85] (\x,1.05) rectangle ++(0.8,\h);
+      \node[above,font=\scriptsize\bfseries,text=accent] at (\x+0.4,1.05+\h) {\val};
+      \node[below,font=\scriptsize,text=txt] at (\x+0.4,1.05) {\nm};
+    }
+    \node[font=\small,text=txt,align=center] at (2.7,0.25)
+      {$\Rightarrow$ Gisement majeur de \hl{flexibilité}};
+
+    % ---------- séparateur ----------
+    \draw[gray!50,line width=0.6pt] (5.95,0.0) -- (5.95,4.5);
+
+    % ---------- droite : CPU vs GPU modulable + verrous ----------
+    \node[anchor=west,font=\small\bfseries,text=main!70!black] at (6.3,4.35)
+      {Mais plus difficiles à moduler};
+    % barre CPU
+    \node[anchor=west,font=\footnotesize\bfseries,text=txt] at (6.3,3.68) {CPU};
+    \fill[gray!25,rounded corners=2pt] (7.25,3.45) rectangle (8.25,3.90);
+    \fill[main!75,rounded corners=2pt] (8.25,3.45) rectangle (12.35,3.90);
+    \node[font=\scriptsize\bfseries,text=white] at (10.3,3.68) {$> 80\,\%$ modulable};
+    % barre GPU
+    \node[anchor=west,font=\footnotesize\bfseries,text=txt] at (6.3,2.92) {GPU};
+    \fill[accent!85,rounded corners=2pt] (7.25,2.69) rectangle (9.80,3.14);
+    \node[font=\scriptsize\bfseries,text=white] at (8.52,2.92) {$\approx 60$\,W bloqués};
+    \fill[main!70,rounded corners=2pt] (9.80,2.69) rectangle (12.35,3.14);
+    \node[font=\scriptsize\bfseries,text=white] at (11.08,2.92) {$< 50\,\%$ modulable};
+
+    % encadré verrous matériels
+    \draw[draw=accent,fill=accent!10,rounded corners=5pt,line width=0.8pt]
+      (6.3,0.05) rectangle (12.35,2.30);
+    \node[anchor=north west,font=\footnotesize,text=txt,text width=5.6cm,align=left]
+      at (6.48,2.15)
+      {{\small\bfseries\color{accent} 3 verrous matériels}\\[0.35em]
+       $\bullet$ Peu d'états basse consommation\\[0.2em]
+       $\bullet$ Plancher \hl{$\approx 60$\,W / GPU} (\textit{active idle})\\[0.2em]
+       $\bullet$ Précision limitée des leviers};
+  \end{tikzpicture}
+\end{frame}
+
+\subsection{Architecture et colocalisation}
+
+\begin{frame}
+  \centering
+  \begin{tikzpicture}[font=\small,line cap=round,line join=round,>=stealth]
+    % ---------- Réseau ----------
+    \node[draw=accent,fill=accent!10,rounded corners=5pt,line width=0.9pt,
+          text width=2.05cm,align=center,minimum height=2.5cm,inner sep=4pt] (net) at (1.10,2.50)
+      {{\normalsize\bfseries\color{accent} Réseau}\\[0.35em]
+       {\footnotesize Signal $r(t)$\\toutes les \hl{2\,s}}\\[0.35em]
+       {\scriptsize Prix \& primes}};
+
+    % ---------- Optimizer ----------
+    \node[draw=main,fill=soft,rounded corners=5pt,line width=0.9pt,
+          text width=2.8cm,align=center,inner sep=5pt] (opt) at (4.95,3.70)
+      {{\bfseries\color{main!70!black} Optimizer}\\[0.15em]
+       {\scriptsize Solveur Z3 / heure\\Décide la capacité \hl{$R$}}};
+
+    % ---------- Controller ----------
+    \node[draw=main,fill=soft,rounded corners=5pt,line width=0.9pt,
+          text width=2.8cm,align=center,inner sep=5pt] (ctrl) at (4.95,1.45)
+      {{\bfseries\color{main!70!black} Controller}\\[0.15em]
+       {\scriptsize Suivi \hl{1\,s} + \textit{Res.\,Mgr}\\Adapte la puissance}};
+
+    % ---------- Serveur multi-GPU ----------
+    \draw[draw=main!70,dashed,fill=gray!5,rounded corners=6pt,line width=0.9pt]
+      (8.35,0.45) rectangle (12.60,4.72);
+    \node[font=\footnotesize\bfseries,text=main!70!black] at (10.48,4.45) {Serveur multi-GPU};
+
+    \node[draw=main!80!black,fill=main!15,rounded corners=4pt,line width=0.8pt,
+          text width=3.85cm,align=center,inner sep=4pt] (lc) at (10.48,3.15)
+      {{\small\bfseries\color{main!80!black} Tâches LC} {\scriptsize(\textit{Latency-Critical})}\\[0.15em]
+       {\scriptsize Inférence (ResNet152, Albert)\\\textbf{Intouchées} : QoS garantie}};
+
+    \node[draw=accent,fill=accent!12,rounded corners=4pt,line width=0.8pt,
+          text width=3.85cm,align=center,inner sep=4pt] (be) at (10.48,1.38)
+      {{\small\bfseries\color{accent} Tâches BE} {\scriptsize(\textit{Best-Effort})}\\[0.15em]
+       {\scriptsize Entraînement (GPT-2, hipBLAS)\\\textbf{Modulées} en $\pm$ puissance}};
+
+    % ---------- Flèches ----------
+    \draw[->,main!80!black,line width=1.1pt]
+      ([yshift=0.65cm]net.east) -- node[above,sloped,font=\scriptsize] {prix} ([yshift=0.22cm]opt.west);
+    \draw[->,main!80!black,line width=1.1pt]
+      ([yshift=-0.22cm]opt.west) -- node[below,sloped,font=\scriptsize] {offre $R$} ([yshift=0.20cm]net.east);
+    \draw[->,accent,line width=1.3pt]
+      ([yshift=-0.70cm]net.east) -- node[above,sloped,pos=0.45,font=\scriptsize] {signal 2\,s} (ctrl.west);
+    \draw[->,main!80!black,line width=1.1pt]
+      (opt.south) -- node[right,font=\scriptsize] {$P'$, $R$} (ctrl.north);
+    \draw[->,main!80!black,line width=1.0pt]
+      (lc.west) to[out=200,in=25] node[above,sloped,font=\scriptsize] {QoS} ([yshift=0.22cm]ctrl.east);
+    \draw[->,accent,line width=1.3pt]
+      (ctrl.east) -- node[below,font=\scriptsize] {commandes} (be.west);
+
+    % ---------- Message clé ----------
+    \node[font=\small,text=txt,align=center] at (6.3,0.0)
+      {Colocaliser \textbf{LC + BE} permet de moduler la puissance \hl{à la hausse comme à la baisse}};
+  \end{tikzpicture}
+\end{frame}
+
+\subsection{Leviers de modulation GPU}
+
+\begin{frame}
+  \centering
+  \begin{tikzpicture}[font=\small,line cap=round,line join=round,>=stealth]
+    % ---------- Carte 1 : Power Capping ----------
+    \draw[draw=main,fill=soft,rounded corners=5pt,line width=0.9pt]
+      (0,1.70) rectangle (6.05,4.70);
+    \node[anchor=west,font=\normalsize\bfseries,text=main!70!black] at (0.3,4.38)
+      {1. Power Capping};
+    \node[anchor=west,font=\scriptsize,text=gray!60!black] at (0.3,4.02)
+      {Plafonnement par fréquence (DVFS)};
+    \node[anchor=north west,font=\footnotesize,text=txt,text width=5.55cm,align=left]
+      at (0.28,3.72)
+      {$\bullet$ Via \texttt{rocm-smi} / \texttt{nvidia-smi}\\[0.25em]
+       $\bullet$ Plage \hl{$\approx 60$--$190$\,W} (AMD MI50)\\[0.25em]
+       $\bullet$ Impact débit modéré ($-40\,\%$ max)\\[0.25em]
+       $\bullet$ Précision $< 90\,\%$ utilisé seul};
+
+    % ---------- Carte 2 : Core Allocation ----------
+    \draw[draw=accent,fill=accent!10,rounded corners=5pt,line width=0.9pt]
+      (6.50,1.70) rectangle (12.55,4.70);
+    \node[anchor=west,font=\normalsize\bfseries,text=accent] at (6.80,4.38)
+      {2. Core Allocation};
+    \node[anchor=west,font=\scriptsize,text=gray!60!black] at (6.80,4.02)
+      {Partitionnement spatial des cœurs};
+    \node[anchor=north west,font=\footnotesize,text=txt,text width=5.55cm,align=left]
+      at (6.78,3.72)
+      {$\bullet$ \textit{CU Masking} / \textit{Green Context}\\[0.25em]
+       $\bullet$ Masque injecté dans ROCm\\[0.25em]
+       $\bullet$ Affine pour \hl{$\ge 90\,\%$ de précision}\\[0.25em]
+       $\bullet$ Impact débit élevé ($-80\,\%$ max)};
+
+    % ---------- Chaîne de pilotage ----------
+    \node[draw=main,fill=soft,rounded corners=4pt,line width=0.8pt,
+          text width=3.55cm,align=center,inner sep=4pt,minimum height=1.10cm] (s1) at (1.90,0.55)
+      {{\footnotesize\bfseries\color{main!70!black} 1. Power Capping}\\[0.1em]
+       {\scriptsize gros réglage ($2\times$ moins d'impact)}};
+    \node[draw=accent,fill=accent!10,rounded corners=4pt,line width=0.8pt,
+          text width=3.65cm,align=center,inner sep=4pt,minimum height=1.10cm] (s2) at (6.30,0.55)
+      {{\footnotesize\bfseries\color{accent} 2. Core Allocation}\\[0.1em]
+       {\scriptsize affinage $\Rightarrow$ \hl{$\ge 90\,\%$ précision}}};
+    \node[draw=gray!75,dashed,fill=gray!8,rounded corners=4pt,line width=0.8pt,
+          text width=3.45cm,align=center,inner sep=4pt,minimum height=1.10cm] (s3) at (10.70,0.55)
+      {{\footnotesize\bfseries\color{txt} Limite par GPU}\\[0.1em]
+       {\scriptsize plancher \hl{$\approx 60$\,W} inexploité}};
+
+    \draw[->,main!80!black,line width=1.4pt] (s1.east) -- (s2.west);
+    \draw[->,accent,line width=1.4pt] (s2.east) -- (s3.west);
+  \end{tikzpicture}
+\end{frame}
+
+\subsection{Coordination multi-GPU : franchir les 60\,W}
+
+\begin{frame}
+  \centering
+  \begin{tikzpicture}[font=\small,line cap=round,line join=round,>=stealth]
+    % ---------- Flèches d'allocation opposées ----------
+    \draw[->,main!80!black,line width=1.4pt] (0.15,4.42) -- (4.55,4.42);
+    \node[above,font=\scriptsize\bfseries,text=main!80!black] at (2.35,4.44)
+      {Allocation LC (intouchés)};
+    \draw[->,accent,line width=1.4pt] (12.40,4.42) -- (6.35,4.42);
+    \node[above,font=\scriptsize\bfseries,text=accent] at (9.38,4.44)
+      {Allocation BE (modulés)};
+
+    % ---------- Bandeau 8 GPU ----------
+    \foreach \i/\n in {0/1,1/2,2/3} {
+      \node[draw=main!80!black,fill=main!75,text=white,rounded corners=3pt,
+            minimum width=1.35cm,minimum height=0.80cm,align=center,inner sep=2pt]
+        at (0.825+1.56*\i,3.78) {{\scriptsize\bfseries GPU \n}\\[-2pt]{\tiny LC}};
+    }
+    \node[draw=gray!75,dashed,fill=gray!10,text=txt,rounded corners=3pt,
+          minimum width=1.35cm,minimum height=0.80cm,align=center,inner sep=2pt]
+      at (0.825+1.56*3,3.78) {{\scriptsize\bfseries GPU 4}\\[-2pt]{\tiny pause $\approx 0$\,W}};
+    \node[draw=accent,fill=accent!25,text=txt,rounded corners=3pt,
+          minimum width=1.35cm,minimum height=0.80cm,align=center,inner sep=2pt]
+      at (0.825+1.56*4,3.78) {{\scriptsize\bfseries GPU 5}\\[-2pt]{\tiny cap ajusté}};
+    \foreach \i/\n in {5/6,6/7,7/8} {
+      \node[draw=accent!90!black,fill=accent!85,text=white,rounded corners=3pt,
+            minimum width=1.35cm,minimum height=0.80cm,align=center,inner sep=2pt]
+        at (0.825+1.56*\i,3.78) {{\scriptsize\bfseries GPU \n}\\[-2pt]{\tiny BE actif}};
+    }
+
+    % ---------- Carte gauche : baisser ----------
+    \draw[draw=main,fill=soft,rounded corners=5pt,line width=0.9pt]
+      (0.05,0.72) rectangle (6.05,3.05);
+    \node[anchor=west,font=\small\bfseries,text=main!70!black] at (0.32,2.75)
+      {Baisser sous les 60\,W};
+    \node[anchor=north west,font=\footnotesize,text=txt,text width=5.65cm,align=left]
+      at (0.30,2.44)
+      {\textbf{1.} Baisser le \textit{power cap} ($\to \approx 60$\,W)\\[0.38em]
+       \textbf{2. Pause :} bloquer \texttt{aql\_queues} ($\approx 0$\,W)\\[0.38em]
+       \textbf{3.} Poursuivre sur le GPU voisin};
+
+    % ---------- Carte droite : augmenter ----------
+    \draw[draw=accent,fill=accent!10,rounded corners=5pt,line width=0.9pt]
+      (6.50,0.72) rectangle (12.50,3.05);
+    \node[anchor=west,font=\small\bfseries,text=accent] at (6.77,2.75)
+      {Augmenter la puissance};
+    \node[anchor=north west,font=\footnotesize,text=txt,text width=5.65cm,align=left]
+      at (6.75,2.44)
+      {\textbf{1.} Monter le \textit{power cap} au max\\[0.38em]
+       \textbf{2. Resume :} relancer un GPU ($+60$\,W)\\[0.38em]
+       \textbf{3.} Compenser sur le GPU voisin};
+
+    % ---------- Message clé ----------
+    \node[font=\small,text=txt,align=center] at (6.28,0.20)
+      {En pause, la \hl{mémoire GPU est préservée} (reprise en ms) $\Rightarrow$ suivi fiable à \hl{2\,s}};
+  \end{tikzpicture}
 \end{frame}
 
 \hyphenpenalty=10000 \exhyphenpenalty=10000
